@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bento Box Organizer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Bento Box Organizer</h1>
+      <p class="subtitle">3D-printable modular bento box system</p>
+    </header>
+    <main>
+      <div id="controls">
+        <section class="control-group">
+          <h2>Outer Dimensions (mm)</h2>
+          <div class="control">
+            <label for="outerWidth">Width</label>
+            <input type="range" id="outerWidth" min="80" max="300" value="160" />
+            <span class="value" id="outerWidthVal">160</span>
+          </div>
+          <div class="control">
+            <label for="outerDepth">Depth</label>
+            <input type="range" id="outerDepth" min="60" max="200" value="120" />
+            <span class="value" id="outerDepthVal">120</span>
+          </div>
+          <div class="control">
+            <label for="outerHeight">Height</label>
+            <input type="range" id="outerHeight" min="30" max="120" value="60" />
+            <span class="value" id="outerHeightVal">60</span>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Inner Compartments</h2>
+          <div class="control">
+            <label for="cols">Columns</label>
+            <input type="range" id="cols" min="1" max="6" value="3" />
+            <span class="value" id="colsVal">3</span>
+          </div>
+          <div class="control">
+            <label for="rows">Rows</label>
+            <input type="range" id="rows" min="1" max="6" value="2" />
+            <span class="value" id="rowsVal">2</span>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Wall & Bottom</h2>
+          <div class="control">
+            <label for="wallThickness">Wall Thickness</label>
+            <input type="range" id="wallThickness" min="1" max="5" value="2" step="0.5" />
+            <span class="value" id="wallThicknessVal">2</span>
+          </div>
+          <div class="control">
+            <label for="bottomThickness">Bottom Thickness</label>
+            <input type="range" id="bottomThickness" min="1" max="5" value="2" step="0.5" />
+            <span class="value" id="bottomThicknessVal">2</span>
+          </div>
+          <div class="control">
+            <label for="cornerRadius">Corner Radius</label>
+            <input type="range" id="cornerRadius" min="0" max="10" value="3" />
+            <span class="value" id="cornerRadiusVal">3</span>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Options</h2>
+          <div class="control checkbox">
+            <label for="gridfinity">Gridfinity Base</label>
+            <input type="checkbox" id="gridfinity" />
+          </div>
+          <div class="control checkbox">
+            <label for="labels">Label Bottoms (1-N)</label>
+            <input type="checkbox" id="labels" checked />
+          </div>
+          <div class="control checkbox">
+            <label for="lid">Include Lid</label>
+            <input type="checkbox" id="lid" />
+          </div>
+          <div class="control checkbox">
+            <label for="rounded">Rounded Inner Corners</label>
+            <input type="checkbox" id="rounded" checked />
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Gridfinity Settings</h2>
+          <div class="control" id="gridfinitySettings" style="opacity: 0.4">
+            <label for="gridfinitySize">Grid Size</label>
+            <select id="gridfinitySize">
+              <option value="1">1x1</option>
+              <option value="2" selected>2x2</option>
+              <option value="3">3x3</option>
+              <option value="4">4x4</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="download3mf" class="primary">Download 3MF</button>
+          <button id="downloadStep" class="secondary">Download STEP</button>
+        </div>
+      </div>
+      <div id="viewer">
+        <canvas id="canvas"></canvas>
+        <div id="info">
+          <span id="partCount">0 parts</span>
+          <span id="dimensions">0 x 0 x 0 mm</span>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
